@@ -32,6 +32,7 @@ alias scpresume='rsync --partial --progress --rsh=ssh --inplace --timeout=10'
 alias cal='cal -m'
 alias bc='bc -l -q'
 alias e='smartextract'
+alias rg='rg -S'
 
 alias icat='kitty +kitten icat'
 
