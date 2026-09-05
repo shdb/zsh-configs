@@ -63,3 +63,6 @@ zstyle ':completion:*:messages' format '%d'
 zstyle ':completion:*:warnings' format \
   $'%{\e[0;31m%}No matches for:%{\e[0m%} %d'
 zstyle ':completion:*:corrections' format '%B%d (errors: %e)%b'
+
+# fix df completion
+compdef _files df
