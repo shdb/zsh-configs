@@ -1,7 +1,10 @@
 #!/bin/zsh
 
-if [[ ! ${DISPLAY} && ${XDG_VTNR} == 1 ]] && $(hash startx 2>/dev/null); then
-    mv ~/.local/share/xorg/xsession-errors ~/.local/share/xorg/xsession-errors.old &>/dev/null
-    #exec startx awesome -- vt1 &> ~/.local/share/xorg/xsession-errors
-    exec startx awesome &> ~/.local/share/xorg/xsession-errors
+if [[ -z ${WAYLAND_DISPLAY} && -z ${DISPLAY} && ${XDG_VTNR} == 1 ]]; then
+    if hash somewm-session 2>/dev/null; then
+        exec somewm-session
+    elif hash startx 2>/dev/null; then
+        mv ~/.local/share/xorg/xsession-errors ~/.local/share/xorg/xsession-errors.old &>/dev/null
+        exec startx awesome &> ~/.local/share/xorg/xsession-errors
+    fi
 fi
